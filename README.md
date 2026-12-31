@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/approvely-logo.png" alt="Approvely" width="220" />
+</p>
+
 # @approvely/react
 
 Enterprise-grade React 18+ and TypeScript SDK for **Approvely** payment integrations:
