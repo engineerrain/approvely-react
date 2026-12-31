@@ -30,7 +30,7 @@ npm install @approvely/react
 ### 1. Wrap your app (or checkout) in `ApprovelyProvider`
 
 ```tsx
-import { ApprovelyProvider } from '@approvely/react';
+import { ApprovelyProvider } from "@approvely/react";
 
 export function App({ children }: { children: React.ReactNode }) {
   return (
@@ -49,35 +49,35 @@ export function App({ children }: { children: React.ReactNode }) {
 ### 2. Tokenizer & 3DS Tokenizer
 
 ```tsx
-import { useRef } from 'react';
+import { useRef } from "react";
 import {
   TokenizerForm,
   isTokenizerTokenExpired,
   type TokenizerHandle,
-} from '@approvely/react/tokenizer';
+} from "@approvely/react/tokenizer";
 
 export function Checkout() {
   const tokenizerRef = useRef<TokenizerHandle>(null);
 
   async function handlePay() {
-    const res = await tokenizerRef.current?.submit('25.00');
+    const res = await tokenizerRef.current?.submit("25.00");
     if (!res) return;
 
-    if (res.status === 'success') {
+    if (res.status === "success") {
       if (isTokenizerTokenExpired(res.expiresAt)) {
         // Token expired (> 2 minutes old)
         return;
       }
       // Send res.token (and res.paay if 3DS enabled) to your backend
-      await fetch('/api/charge', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+      await fetch("/api/charge", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ token: res.token, paay: res.paay }),
       });
-    } else if (res.status === 'validation') {
-      console.warn('Invalid fields:', res.invalid);
+    } else if (res.status === "validation") {
+      console.warn("Invalid fields:", res.invalid);
     } else {
-      console.error('Tokenizer error:', res.msg);
+      console.error("Tokenizer error:", res.msg);
     }
   }
 
@@ -89,14 +89,14 @@ export function Checkout() {
         settings={{
           paay: {
             sandbox: true,
-            rejectChallenges: ['N', 'R'],
+            rejectChallenges: ["N", "R"],
           },
           payment: {
             calculateFees: true,
           },
         }}
         onValidCard={(card) => {
-          console.log('Service fee:', card.ServiceFee, card.Disclosure);
+          console.log("Service fee:", card.ServiceFee, card.Disclosure);
         }}
         fallback={<p>Loading secure payment form...</p>}
       />
@@ -111,14 +111,14 @@ export function Checkout() {
 ### 3. Standalone 3D Secure (PAAY Pass-Through)
 
 ```tsx
-import { useRef } from 'react';
+import { useRef } from "react";
 import {
   ThreeDSForm,
   isLiabilityShifted,
   threeDSFieldProps,
   toGatewayThreeDSecure,
   type ThreeDSHandle,
-} from '@approvely/react/threeds';
+} from "@approvely/react/threeds";
 
 export function CustomThreeDSCheckout() {
   const threeDSRef = useRef<ThreeDSHandle>(null);
@@ -130,7 +130,7 @@ export function CustomThreeDSCheckout() {
     if (isLiabilityShifted(auth.status)) {
       const threeDSecure = toGatewayThreeDSecure(auth);
       // Submit card + threeDSecure ({ cavv, eci, xid }) to your backend
-      console.log('Ready for /api/transaction:', threeDSecure);
+      console.log("Ready for /api/transaction:", threeDSecure);
     }
   }
 
@@ -140,9 +140,13 @@ export function CustomThreeDSCheckout() {
       amount="25.00"
       options={{ autoSubmit: false }}
     >
-      <input type="text" placeholder="Card number" {...threeDSFieldProps('pan')} />
-      <input type="text" placeholder="MM" {...threeDSFieldProps('month')} />
-      <input type="text" placeholder="YY" {...threeDSFieldProps('year')} />
+      <input
+        type="text"
+        placeholder="Card number"
+        {...threeDSFieldProps("pan")}
+      />
+      <input type="text" placeholder="MM" {...threeDSFieldProps("month")} />
+      <input type="text" placeholder="YY" {...threeDSFieldProps("year")} />
       <button type="button" onClick={handlePay}>
         Verify & Pay $25.00
       </button>
@@ -153,4 +157,4 @@ export function CustomThreeDSCheckout() {
 
 ## License
 
-MIT © [engineerrain](mailto:mrojolowo.com)
+MIT © [engineerrain](https://www.ojolowo.com)
