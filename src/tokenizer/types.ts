@@ -81,7 +81,7 @@ export interface TokenizerSuccessResponse {
   status: 'success';
   /** One-time payment token (valid for 2 minutes) */
   token: string;
-  /** Epoch timestamp (ms) when the token expires (computed by `@approvely/react`) */
+  /** Epoch timestamp (ms) when the token expires (computed by `@approvely-sdk/react`) */
   expiresAt: number;
   user?: TokenizerUserResult;
   billing?: TokenizerAddressResult;

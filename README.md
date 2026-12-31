@@ -2,7 +2,7 @@
   <img src="./assets/approvely-logo.png" alt="Approvely" width="220" />
 </p>
 
-# @approvely/react
+# @approvely-sdk/react
 
 Enterprise-grade React 18+ and TypeScript SDK for **Approvely** payment integrations:
 
@@ -12,7 +12,7 @@ Enterprise-grade React 18+ and TypeScript SDK for **Approvely** payment integrat
 
 ## Features
 
-- **Zero runtime dependencies** & tree-shakeable subpath exports (`@approvely/react`, `@approvely/react/tokenizer`, `@approvely/react/threeds`)
+- **Zero runtime dependencies** & tree-shakeable subpath exports (`@approvely-sdk/react`, `@approvely-sdk/react/tokenizer`, `@approvely-sdk/react/threeds`)
 - **SSR & Next.js App Router safe** (`typeof window !== 'undefined'` guards + idempotent script loading)
 - **React 18 & 19 StrictMode safe** (automatic iframe/container cleanup and deduplicated script injection)
 - **Enterprise CSP & SRI ready** (`cspNonce`, `scriptIntegrity`, `scriptTimeoutMs`)
@@ -22,7 +22,7 @@ Enterprise-grade React 18+ and TypeScript SDK for **Approvely** payment integrat
 ## Installation
 
 ```bash
-npm install @approvely/react
+npm install @approvely-sdk/react
 ```
 
 ## Quick Start
@@ -30,7 +30,7 @@ npm install @approvely/react
 ### 1. Wrap your app (or checkout) in `ApprovelyProvider`
 
 ```tsx
-import { ApprovelyProvider } from "@approvely/react";
+import { ApprovelyProvider } from "@approvely-sdk/react";
 
 export function App({ children }: { children: React.ReactNode }) {
   return (
@@ -54,7 +54,7 @@ import {
   TokenizerForm,
   isTokenizerTokenExpired,
   type TokenizerHandle,
-} from "@approvely/react/tokenizer";
+} from "@approvely-sdk/react/tokenizer";
 
 export function Checkout() {
   const tokenizerRef = useRef<TokenizerHandle>(null);
@@ -118,7 +118,7 @@ import {
   threeDSFieldProps,
   toGatewayThreeDSecure,
   type ThreeDSHandle,
-} from "@approvely/react/threeds";
+} from "@approvely-sdk/react/threeds";
 
 export function CustomThreeDSCheckout() {
   const threeDSRef = useRef<ThreeDSHandle>(null);

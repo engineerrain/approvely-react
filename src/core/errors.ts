@@ -8,7 +8,7 @@ export type ApprovelyErrorCode =
   | 'THREEDS_ERROR';
 
 /**
- * Structured error thrown by `@approvely/react` utilities and hooks.
+ * Structured error thrown by `@approvely-sdk/react` utilities and hooks.
  */
 export class ApprovelyError extends Error {
   public readonly code: ApprovelyErrorCode;

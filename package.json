@@ -1,5 +1,5 @@
 {
-  "name": "@approvely/react",
+  "name": "@approvely-sdk/react",
   "version": "0.1.0",
   "description": "Enterprise-grade React and TypeScript SDK for Approvely Tokenizer, 3D Secure (PAAY), and 3DS Tokenizer",
   "keywords": [
@@ -16,6 +16,9 @@
   ],
   "license": "MIT",
   "author": "engineerrain <mrojolowo.com>",
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "sideEffects": false,
   "files": [

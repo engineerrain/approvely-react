@@ -231,7 +231,7 @@ export function useTokenizer(config: TokenizerConfig = {}): UseTokenizerReturn {
       const paaySettings = callbacksRef.current.settings?.paay;
       if (paaySettings && !paaySettings.forceDisabled && amount === undefined) {
         console.warn(
-          '[@approvely/react] Calling `submit()` without an amount string when 3DS (`settings.paay`) is enabled triggers Non-Payment Authentication. Pass an amount string (e.g. `submit("25.00")`) for payment authentication.',
+          '[@approvely-sdk/react] Calling `submit()` without an amount string when 3DS (`settings.paay`) is enabled triggers Non-Payment Authentication. Pass an amount string (e.g. `submit("25.00")`) for payment authentication.',
         );
       }
 
