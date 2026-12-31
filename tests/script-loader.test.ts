@@ -8,7 +8,9 @@ describe('loadExternalScript', () => {
     const p1 = loadExternalScript(src, { nonce: 'abc-123' });
     const p2 = loadExternalScript(src, { nonce: 'abc-123' });
 
-    const scripts = document.querySelectorAll(`script[src="${src}"]`);
+    const scripts = document.querySelectorAll<HTMLScriptElement>(
+      `script[src="${src}"]`,
+    );
     expect(scripts).toHaveLength(1);
     expect(scripts[0]?.nonce).toBe('abc-123');
 
