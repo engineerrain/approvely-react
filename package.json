@@ -1,0 +1,104 @@
+{
+  "name": "@approvely/react",
+  "version": "0.1.0",
+  "description": "Enterprise-grade React and TypeScript SDK for Approvely Tokenizer, 3D Secure (PAAY), and 3DS Tokenizer",
+  "keywords": [
+    "approvely",
+    "react",
+    "typescript",
+    "payments",
+    "tokenizer",
+    "3d-secure",
+    "3ds",
+    "paay",
+    "pci-compliance",
+    "checkout"
+  ],
+  "license": "MIT",
+  "author": "engineerrain <mrojolowo.com>",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "tokenizer": [
+        "./dist/tokenizer/index.d.ts"
+      ],
+      "threeds": [
+        "./dist/threeds/index.d.ts"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./tokenizer": {
+      "import": {
+        "types": "./dist/tokenizer/index.d.ts",
+        "default": "./dist/tokenizer/index.mjs"
+      },
+      "require": {
+        "types": "./dist/tokenizer/index.d.cts",
+        "default": "./dist/tokenizer/index.cjs"
+      }
+    },
+    "./threeds": {
+      "import": {
+        "types": "./dist/threeds/index.d.ts",
+        "default": "./dist/threeds/index.mjs"
+      },
+      "require": {
+        "types": "./dist/threeds/index.d.cts",
+        "default": "./dist/threeds/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "verify:pkg": "publint && attw --pack .",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build && npm run verify:pkg"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.3.0",
+    "publint": "^0.3.25",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
