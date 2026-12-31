@@ -16,6 +16,14 @@
   ],
   "license": "MIT",
   "author": "engineerrain <mrojolowo.com>",
+  "homepage": "https://github.com/engineerrain/approvely-react#readme",
+  "bugs": {
+    "url": "https://github.com/engineerrain/approvely-react/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/engineerrain/approvely-react.git"
+  },
   "publishConfig": {
     "access": "public"
   },
